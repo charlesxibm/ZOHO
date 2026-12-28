@@ -8,7 +8,6 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { makeGetRequest, makePostRequest } from "@/lib/apiRequest";
 export default function TransferInventoryForm() {
-
   const {
     register,
     handleSubmit,
@@ -19,6 +18,36 @@ export default function TransferInventoryForm() {
   // console.log(data)
   // }
 
+  const [warehouses, setWarehouses] = React.useState([]);
+  const [items, setItems] = React.useState([]);
+
+  React.useEffect(() => {
+    async function fetchData() {
+      try {
+        const warehouseData = await makeGetRequest("/api/warehouse");
+
+        setWarehouses(
+          warehouseData.map((warehouse) => ({
+            label: warehouse.title,
+            value: warehouse.id,
+          })),
+        );
+
+        const itemsData = await makeGetRequest("/api/items");
+
+        setItems(
+          itemsData.map((item) => ({
+            label: item.title,
+            value: item.id,
+          })),
+        );
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    fetchData();
+  }, []);
 
   const onSubmit = async (data) => {
     console.log(data);
@@ -33,6 +62,7 @@ export default function TransferInventoryForm() {
   const onError = (errors) => {
     console.log("Validation errors:", errors);
   };
+
   // onSubmit={handleSubmit(onSubmit)}
   return (
     <form
@@ -65,7 +95,7 @@ export default function TransferInventoryForm() {
           errors={errors}
           isRequired={true}
           className="w-full"
-          options={branches}
+          options={warehouses}
         />
         <SelectInput
           name="receivingBranchId"
@@ -74,7 +104,7 @@ export default function TransferInventoryForm() {
           errors={errors}
           isRequired={true}
           className="w-full"
-          options={branches}
+          options={warehouses}
         />
 
         <TextareaInput
