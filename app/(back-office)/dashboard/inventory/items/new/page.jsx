@@ -4,12 +4,8 @@ import SubmitButton from "@/components/FormInputs/SubmitButton";
 import TextareaInput from "@/components/FormInputs/TextareaInput";
 import TextInput from "@/components/FormInputs/TextInput";
 import SelectInput from "@/components/FormInputs/SelectInput";
-import { Pencil, X } from "lucide-react";
-import Link from "next/link";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { UploadButton, UploadDropzone } from "@/lib/uploadthing";
-import Image from "next/image";
 import ImageInput from "@/components/FormInputs/ImageInput";
 import { makeGetRequest, makePostRequest } from "@/lib/apiRequest";
 

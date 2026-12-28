@@ -1,5 +1,4 @@
 import React from "react";
-import { useForm } from "react-hook-form";
 
 export default function TextInput({
   label,
@@ -19,7 +18,7 @@ export default function TextInput({
         {label}
       </label>
       <input
-        {...register(`${name}`, { required: (isRequired = true) })}
+        {...register(`${name}`, { required: isRequired })}
         type={type}
         id={name}
         autoComplete={name}

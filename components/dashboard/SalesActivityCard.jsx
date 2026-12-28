@@ -12,7 +12,7 @@ export default function SalesActivityCard({item}) {
                             {item.unit}
                         </small>
                         <div className="flex items-center space-x-2">
-                            <Check class ="w-4 h-4"/>
+                            <Check className ="w-4 h-4"/>
                             <span className= "uppercase">
                                {item.title}
                             </span>

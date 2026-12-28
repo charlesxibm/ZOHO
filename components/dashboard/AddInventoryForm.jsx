@@ -6,45 +6,9 @@ import TextInput from "@/components/FormInputs/TextInput";
 import SelectInput from "../FormInputs/SelectInput";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { makePostRequest } from "@/lib/apiRequest";
+import { makeGetRequest, makePostRequest } from "@/lib/apiRequest";
 
 export default function AddInventoryForm() {
-  const items = [
-    {
-      label: "Item A",
-      value: "Iaop1",
-    },
-    {
-      label: "Item B",
-      value: "Iaop2",
-    },
-    {
-      label: "Item C",
-      value: "IMop1",
-    },
-    {
-      label: "Item D",
-      value: "IMop2",
-    },
-  ];
-  const branches = [
-    {
-      label: "Branch A",
-      value: "aop1",
-    },
-    {
-      label: "Branch B",
-      value: "aop2",
-    },
-    {
-      label: "Main A",
-      value: "Mop1",
-    },
-    {
-      label: "Main B",
-      value: "Mop2",
-    },
-  ];
   const {
     register,
     handleSubmit,
@@ -54,6 +18,37 @@ export default function AddInventoryForm() {
   // function onSubmit(data){
   // console.log(data)
   // }
+
+  const [warehouses, setWarehouses] = React.useState([]);
+  const [items, setItems] = React.useState([]);
+
+  React.useEffect(() => {
+    async function fetchData() {
+      try {
+        const warehouseData = await makeGetRequest("/api/warehouse");
+
+        setWarehouses(
+          warehouseData.map((warehouse) => ({
+            label: warehouse.title,
+            value: warehouse.id,
+          })),
+        );
+
+        const itemsData = await makeGetRequest("/api/items");
+
+        setItems(
+          itemsData.map((item) => ({
+            label: item.title,
+            value: item.id,
+          })),
+        );
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    fetchData();
+  }, []);
 
   const onSubmit = async (data) => {
     console.log(data);
@@ -103,7 +98,7 @@ export default function AddInventoryForm() {
           register={register}
           errors={errors}
           isRequired={true}
-          options={branches}
+          options={warehouses}
           className="w-full"
         />
 

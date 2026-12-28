@@ -6,10 +6,6 @@ import {
   ChevronLeft,
   Files,
   Home,
-  HomeIcon,
-  LucideHome,
-  Network,
-  PlusCircle,
   ShoppingBag,
   ShoppingBasket,
   ShoppingCart,
@@ -18,12 +14,6 @@ import React from "react";
 import Link from "next/link";
 import { useState } from "react";
 import SubscriptionCard from "./SubscriptionCard";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import CollapsibleLink from "./CollapsibleLink";
 import SidebarDropdownLink from "./SidebarDropdownLink";
 import SidebarMenuItem from "./SidebarMenuItem";
 
@@ -119,7 +109,7 @@ export default function Sidebar() {
       <nav className="flex flex-col gap-8 px-3 py-6">
         <SidebarMenuItem
           title="Home"
-          icon={LucideHome}
+          icon={Home}
           href="/dashboard/home/overview"
           active={activeMenu === "Home"}
           onClick={() => setActiveMenu("Home")}

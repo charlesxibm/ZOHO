@@ -15,8 +15,8 @@ export async function POST(request) {
       },
     });
 
-    console.log(AddStockAdjustment);
-    return NextResponse.json(AddStockAdjustment);
+    console.log(addstockadjustment);
+    return NextResponse.json(addstockadjustment);
   } catch (error) {
     console.log(error);
     return NextResponse.json(

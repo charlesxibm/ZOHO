@@ -5,7 +5,7 @@ import TextareaInput from "@/components/FormInputs/TextareaInput";
 import TextInput from "@/components/FormInputs/TextInput";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { makeGetRequest, makePostRequest } from "@/lib/apiRequest";
+import { makePostRequest } from "@/lib/apiRequest";
 
 export default function NewSupplier() {
   const {

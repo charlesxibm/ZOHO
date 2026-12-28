@@ -8,8 +8,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { makeGetRequest, makePostRequest } from "@/lib/apiRequest";
 export default function TransferInventoryForm() {
-  const [items, setItems] = React.useState([]);
-  const [branches, setBranches] = React.useState([]);
+
   const {
     register,
     handleSubmit,
@@ -20,28 +19,6 @@ export default function TransferInventoryForm() {
   // console.log(data)
   // }
 
-  React.useEffect(() => {
-    async function fetchData() {
-      const itemsData = await makeGetRequest("/api/items");
-      const warehousesData = await makeGetRequest("/api/warehouses");
-
-      setItems(
-        itemsData.map((item) => ({
-          label: item.title,
-          value: item.id,
-        })),
-      );
-
-      setBranches(
-        warehousesData.map((warehouse) => ({
-          label: warehouse.title,
-          value: warehouse.id,
-        })),
-      );
-    }
-
-    fetchData();
-  }, []);
 
   const onSubmit = async (data) => {
     console.log(data);

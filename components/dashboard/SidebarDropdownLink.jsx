@@ -42,7 +42,7 @@ export default function SidebarDropdownLink({
       {/* Secondary links */}
       <CollapsibleContent>
         {items.map((item, i) => (
-          <CollapsibleLink href={item.href} key={i} item={item} />
+          <CollapsibleLink key={i} item={item} />
         ))}
       </CollapsibleContent>
     </Collapsible>
